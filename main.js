@@ -34,6 +34,9 @@
       </span>
     </a>`).join("");
 
+  if (S.brands && S.brands.length) $("#brandList").innerHTML = S.brands.map(b => `<li>${b}</li>`).join("");
+  else $("#brands").remove();
+
   $("#filmList").innerHTML = F.map((f, i) => `
     <article class="film" id="film-${f.id}">
       <div class="film__media">
@@ -85,12 +88,31 @@
       .fromTo("#heroVideo", { filter: "blur(30px) contrast(2) saturate(0)" }, { filter: "blur(0px) contrast(1) saturate(1)", duration: 2, ease: "power2.out" }, "<")
       .add(heroIn, "<.3");
   }
-  if (reduce) endIntro();
-  else {
+  // intro plays only on the first visit; returning visitors go straight to the hero
+  let seen = false;
+  try { seen = localStorage.getItem("introSeen") === "1"; localStorage.setItem("introSeen", "1"); } catch (e) {}
+  if (reduce || seen) {
+    introDone = true; $("#intro").remove(); document.body.classList.remove("is-loading"); lenis.start(); heroIn();
+  } else {
+    // the full line is laid out from the start (untyped part invisible), so it stays
+    // on ONE line, centered, and never shifts while typing
+    const box = $("#introPrompt"), rest = $("#introRest");
+    rest.textContent = prompt;
+    const fit = () => {
+      if (!box.isConnected) return removeEventListener("resize", fit);
+      box.style.fontSize = "";
+      const max = innerWidth - 2 * parseFloat(getComputedStyle(box.parentElement).paddingLeft || 16);
+      const w = box.scrollWidth;
+      if (w > max) box.style.fontSize = (parseFloat(getComputedStyle(box).fontSize) * max / w) + "px";
+    };
+    fit(); addEventListener("resize", fit);
     let i = 0;
-    typer = setInterval(() => { $("#introText").textContent = prompt.slice(0, ++i); if (i >= prompt.length) { clearInterval(typer); setTimeout(endIntro, 500); } }, 28);
+    typer = setInterval(() => {
+      i++; $("#introText").textContent = prompt.slice(0, i); rest.textContent = prompt.slice(i);
+      if (i >= prompt.length) { clearInterval(typer); setTimeout(endIntro, 500); }
+    }, 28);
   }
-  $("#introSkip").addEventListener("click", endIntro);
+  $("#introSkip")?.addEventListener("click", endIntro);
   addEventListener("keydown", e => { if (e.key === "Escape" || e.key === "Enter") endIntro(); }, { once: true });
 
   /* ── hero entrance ── */

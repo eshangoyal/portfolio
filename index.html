@@ -14,6 +14,38 @@
   <meta property="og:url" content="https://eshangoyal.com/" />
   <link rel="canonical" href="https://eshangoyal.com/" />
   <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://eshangoyal.com/#eshan",
+        "name": "Eshan Goyal",
+        "alternateName": "Eshan",
+        "url": "https://eshangoyal.com/",
+        "image": "https://eshangoyal.com/img/me.jpg",
+        "jobTitle": "AI Filmmaker & Travel Creator",
+        "description": "Filmmaker and traveller making AI animated films and cinematic travel videos.",
+        "knowsAbout": ["AI filmmaking", "3D animation", "Cinematic travel videos", "Himalayan treks"],
+        "sameAs": [
+          "https://www.instagram.com/eshan.creates/",
+          "https://www.instagram.com/eshangoyal",
+          "https://www.instagram.com/eshanwards",
+          "https://www.youtube.com/@EshanGoyalYT"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://eshangoyal.com/#site",
+        "url": "https://eshangoyal.com/",
+        "name": "Eshan — AI Films & Travel Videos",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://eshangoyal.com/#eshan" }
+      }
+    ]
+  }
+  </script>
   <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="fonts/fonts.css" />
   <link rel="stylesheet" href="style.css" />
@@ -85,9 +117,8 @@
 
   <!-- INTRO: prompt → reality -->
   <div class="intro" id="intro">
-    <div class="intro__prompt">
-      <span class="intro__caret">&gt;</span>
-      <span class="intro__text" id="introText"></span><span class="intro__blink">▍</span>
+    <div class="intro__prompt" id="introPrompt">
+      <span class="intro__caret">&gt;</span><span class="intro__text" id="introText"></span><span class="intro__blink">▍</span><span class="intro__rest" id="introRest" aria-hidden="true"></span>
     </div>
     <button class="intro__skip" id="introSkip">skip ⟶</button>
   </div>
@@ -151,6 +182,10 @@
     <h2 class="sec-title"><span>Follow me</span></h2>
     <p class="sec-sub">Where to find my work.</p>
     <div class="flags" id="flags"></div>
+    <div class="brands" id="brands">
+      <p class="brands__label">Brands I've worked with</p>
+      <ul class="brands__list" id="brandList"></ul>
+    </div>
   </section>
 
   <!-- FILMS -->

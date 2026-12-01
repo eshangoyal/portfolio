@@ -39,7 +39,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* intro */
 .intro{position:fixed;inset:0;z-index:80;background:#000;display:grid;place-items:center;padding:0 var(--gutter)}
-.intro__prompt{font:500 clamp(16px,2.1vw,26px)/1.5 ui-monospace,Menlo,monospace;color:#d8f5d0;max-width:900px}
+.intro__prompt{font:500 clamp(16px,2.1vw,26px)/1.5 ui-monospace,Menlo,monospace;color:#d8f5d0;white-space:nowrap;text-align:center}
+.intro__rest{visibility:hidden}
 .intro__caret{color:var(--gold);margin-right:.5em}
 .intro__blink{animation:blink 1s steps(1) infinite;color:var(--gold)}
 @keyframes blink{50%{opacity:0}}
@@ -345,3 +346,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .bar__map .shipicon{width:36px;height:34px}
 }
 
+
+/* brands strip (under Follow me) */
+.brands{margin:70px var(--gutter) 0;display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,40px);flex-wrap:wrap;text-align:center}
+.brands__label{font:600 12px var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.brands__list{list-style:none;display:flex;gap:clamp(14px,3vw,36px);flex-wrap:wrap;justify-content:center}
+.brands__list li{font:clamp(26px,3.2vw,42px)/1 var(--f-title);text-transform:uppercase;letter-spacing:.04em;color:var(--text);opacity:.85;
+  padding:10px 22px;border:1px solid rgba(239,226,196,.22);border-radius:6px;transition:opacity .2s,border-color .2s}
+.brands__list li:hover{opacity:1;border-color:var(--gold)}
+@media (max-width:820px){.brands{flex-direction:column;gap:14px;margin-top:54px}}

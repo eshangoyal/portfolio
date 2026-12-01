@@ -27,6 +27,7 @@ window.SITE = {
     { platform: "Instagram", handle: "@eshangoyal",    count: "", what: "Travel: cinematic & informative", url: "https://www.instagram.com/eshangoyal", color: "#e1306c" },
     { platform: "YouTube",   handle: "@EshanGoyalYT",  count: "", what: "Travel videos", url: "https://www.youtube.com/@EshanGoyalYT", color: "#ff2a2a" },
   ],
+  brands: ["Myprotein", "Athflex"],   // "Brands I've worked with" strip under Follow me
   travel: [   // travel accounts shown in the Travel section
     { handle: "@eshangoyal",  url: "https://www.instagram.com/eshangoyal" },
     { handle: "@eshanwards", url: "https://www.instagram.com/eshanwards" },
