@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Cloudflare Wrangler cache (contains account id + name — never commit)
+.wrangler/
+wrangler.json
+wrangler.jsonc
+wrangler.toml
+
+# local tooling
+.claude/
+node_modules/
+*.log
+.env
+.env.*

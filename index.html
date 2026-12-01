@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eshan — AI Films & Travel Videos</title>
+  <meta name="description" content="AI animated films and cinematic travel videos by Eshan." />
+  <meta name="theme-color" content="#06111b" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Eshan — AI Films & Travel Videos" />
+  <meta property="og:description" content="AI animated films and cinematic travel videos by Eshan." />
+  <meta property="og:image" content="https://eshangoyal.com/img/share.jpg" />
+  <meta property="og:url" content="https://eshangoyal.com/" />
+  <link rel="canonical" href="https://eshangoyal.com/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Rye&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-loading">
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span>PLAY</span></div>
+
+  <!-- INTRO: prompt → reality -->
+  <div class="intro" id="intro">
+    <div class="intro__prompt">
+      <span class="intro__caret">&gt;</span>
+      <span class="intro__text" id="introText"></span><span class="intro__blink">▍</span>
+    </div>
+    <button class="intro__skip" id="introSkip">skip ⟶</button>
+  </div>
+
+  <!-- TOP BAR: simple menu -->
+  <header class="bar">
+    <a href="#top" class="bar__logo" aria-label="Home">
+      <svg viewBox="0 0 64 64" class="roger"><use href="#roger" /></svg>
+      <span id="barName">ESHAN</span>
+    </a>
+    <nav class="menu">
+      <a href="#about" class="menu__about">About</a>
+      <a href="#films">AI Films</a>
+      <a href="#travel">Reels</a>
+      <a href="#contact" class="menu__cta">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <video class="hero__video" id="heroVideo" muted playsinline loop autoplay preload="auto"></video>
+    <div class="hero__shade"></div>
+    <div class="speedlines" aria-hidden="true"></div>
+
+    <div class="hero__inner">
+      <div class="poster" id="poster">
+        <div class="poster__nail"></div>
+        <div class="poster__paper">
+          <div class="poster__wanted">WANTED</div>
+          <div class="poster__photo" id="posterPhoto">
+            <svg viewBox="0 0 100 100" class="silhouette"><circle cx="50" cy="38" r="18"/><path d="M14 100c4-26 18-36 36-36s32 10 36 36z"/></svg>
+          </div>
+          <div class="poster__alive">AI FILMMAKER &amp; TRAVELLER</div>
+          <div class="poster__name" id="posterName">ESHAN</div>
+          <div class="poster__bounty"><span class="poster__b">฿</span><span id="bounty">0</span><small>views</small></div>
+        </div>
+      </div>
+
+      <div class="hero__copy">
+        <p class="eyebrow">Hi, I'm <span id="heroName">Eshan</span></p>
+        <h1 class="hero__title"><span>AI films</span><span>&amp; travel</span><span class="ink">videos.</span></h1>
+        <p class="hero__tag" id="heroTag"></p>
+        <div class="hero__btns">
+          <a href="#films" class="btn">▶ Watch my films</a>
+          <a href="#travel" class="btn btn--ghost">See my reels</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about__photo"><img id="aboutPhoto" alt="Eshan at dusk above a city in the hills" /></div>
+    <div class="about__text">
+      <p class="sec-kicker">About me</p>
+      <h2 class="about__title" id="aboutTitle"></h2>
+      <div class="about__bio" id="aboutBio"></div>
+      <ul class="about__chips" id="aboutChips"></ul>
+    </div>
+  </section>
+
+  <!-- FOLLOW (accounts) -->
+  <section class="crew" id="follow">
+    <h2 class="sec-title"><span>Follow me</span></h2>
+    <p class="sec-sub">Where to find my work.</p>
+    <div class="flags" id="flags"></div>
+  </section>
+
+  <!-- FILMS -->
+  <section class="sec-head" id="films">
+    <p class="sec-kicker">01 · AI Films</p>
+    <h2 class="sec-title"><span>Stories made with AI</span></h2>
+    <p class="sec-sub">Short animated films I wrote, designed and generated. Tap <b>Watch</b> to play each one with sound.</p>
+  </section>
+  <section class="films" id="filmList"></section>
+
+  <!-- side progress -->
+  <nav class="route" id="route" aria-label="Films">
+    <svg class="route__line" viewBox="0 0 40 400" preserveAspectRatio="none"><path d="M20 0 C 0 60, 40 120, 20 180 S 0 300, 20 400" /></svg>
+    <div class="route__ship" id="ship">⛵</div>
+    <div class="route__isles" id="isles"></div>
+  </nav>
+
+  <!-- TRAVEL REELS -->
+  <section class="travel" id="travel">
+    <p class="sec-kicker">02 · Reels</p>
+    <h2 class="sec-title"><span>Life on camera</span></h2>
+    <p class="sec-sub">Travel, training and everything in between, from <span id="travelHandles" class="nowrap"></span>. Tap a reel to watch with sound.</p>
+    <div class="reels" id="reels"></div>
+    <div class="travel__more"><a id="travelBtn" class="btn btn--ghost" href="#" target="_blank" rel="noopener">More on Instagram ↗</a></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="bottle" id="bottle">
+      <svg viewBox="0 0 120 260" class="bottle__svg">
+        <rect class="cork" x="44" y="4" width="32" height="26" rx="4"/>
+        <path class="glass" d="M48 30h24v40c0 10 32 22 32 60v110c0 10-8 16-18 16H34c-10 0-18-6-18-16V130c0-38 32-50 32-60z"/>
+        <rect class="scroll" x="36" y="120" width="48" height="90" rx="6"/>
+      </svg>
+    </div>
+    <div class="contact__card">
+      <p class="sec-kicker">03 · Contact</p>
+      <h2 class="contact__title">Want a film<br/>like this?</h2>
+      <p>For commissions, collabs or brand films, send me a message or email me at <a id="mailLink" class="link" href="#"></a>.</p>
+      <form class="form" id="form">
+        <input name="name" placeholder="Your name" required />
+        <input name="email" type="email" placeholder="Your email" required />
+        <textarea name="message" rows="4" placeholder="Tell me about your idea" required></textarea>
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="btn btn--ink" type="submit">Send message ⟶</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <svg viewBox="0 0 64 64" class="roger roger--sm"><use href="#roger" /></svg>
+    <span>© <span id="year"></span> <span id="footName">ESHAN</span></span>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox__close" id="lbClose" aria-label="Close">✕ Close</button>
+    <video id="lbVideo" controls playsinline></video>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Jolly Roger: skull + film-strip crossbones (original mark) -->
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="roger" viewBox="0 0 64 64">
+      <g fill="currentColor">
+        <rect x="4" y="40" width="56" height="9" rx="2" transform="rotate(-28 32 44)"/>
+        <rect x="4" y="40" width="56" height="9" rx="2" transform="rotate(28 32 44)"/>
+        <path d="M32 8c-12 0-20 8-20 19 0 6 3 10 7 12v6h26v-6c4-2 7-6 7-12 0-11-8-19-20-19z"/>
+      </g>
+      <g fill="var(--night)">
+        <circle cx="25" cy="27" r="4.5"/><circle cx="39" cy="27" r="4.5"/>
+        <path d="M32 31l-3 5h6z"/>
+        <rect x="26" y="40" width="2" height="5"/><rect x="31" y="40" width="2" height="5"/><rect x="36" y="40" width="2" height="5"/>
+        <g transform="rotate(-28 32 44)"><rect x="8" y="42" width="3" height="5"/><rect x="16" y="42" width="3" height="5"/><rect x="45" y="42" width="3" height="5"/><rect x="53" y="42" width="3" height="5"/></g>
+        <g transform="rotate(28 32 44)"><rect x="8" y="42" width="3" height="5"/><rect x="16" y="42" width="3" height="5"/><rect x="45" y="42" width="3" height="5"/><rect x="53" y="42" width="3" height="5"/></g>
+      </g>
+    </symbol>
+  </svg>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="films.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
