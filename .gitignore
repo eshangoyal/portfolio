@@ -13,3 +13,9 @@ node_modules/
 *.log
 .env
 .env.*
+
+# Media is not published in this repo (videos, reels, posters, photos)
+videos/
+reels/
+posters/
+img/

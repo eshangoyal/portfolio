@@ -2,7 +2,7 @@
 
 **Live site → [eshangoyal.com](https://eshangoyal.com)**
 
-![Preview of the site](img/share.jpg)
+![Preview of the site](https://eshangoyal.com/img/share.jpg)
 
 A cinematic, pirate-adventure portfolio for AI animated films and travel videos. A Wanted poster drops in, films play full-screen with the prompt behind them, a little ship sails down the page, and a hand-drawn sea chart takes you anywhere on the site.
 
@@ -69,9 +69,10 @@ films.js        ← ALL CONTENT: name, bio, accounts, films, reels
 _headers        security + caching headers (Cloudflare Pages)
 vendor/         GSAP, ScrollTrigger, Lenis (self-hosted)
 fonts/          self-hosted fonts
-videos/ posters/ reels/ img/   media
 deploy.sh       one-command deploy to Cloudflare Pages
 ```
+
+> **Media is not included.** The films, reels, posters and photos (`videos/`, `reels/`, `posters/`, `img/`) are not published in this repository. Add your own files in those folders; see **Make it yours** below.
 
 ## ✏️ Make it yours
 
@@ -80,6 +81,15 @@ Almost everything is in **`films.js`**:
 1. `SITE`: your name, tagline, photo, bio, tags, social accounts, contact email (`emailParts`) and your own Web3Forms key.
 2. `FILMS`: each film's title, tag, short loop (`video`), full version (`full`), poster and description.
 3. `REELS`: each reel's title, place, loop, full version and poster.
+
+Then create the media folders and add your own files with the names you used in `films.js`:
+
+```
+img/       me-poster.jpg (Wanted-poster face), me.jpg (About photo), share.jpg (1200×630 link preview)
+videos/    hero video + each film's loop and full version
+posters/   one still frame per film
+reels/     each reel's loop, full version and still frame
+```
 
 Recommended media sizes: film loops 1280×720, 7–9 s, muted · reels 540×960 · full versions 1080p H.264. Keep every file under 25 MB (Cloudflare Pages limit).
 

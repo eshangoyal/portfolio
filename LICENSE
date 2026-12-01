@@ -34,8 +34,9 @@ SOFTWARE.
 
 Copyright (c) 2026 Eshan Goyal. All rights reserved.
 
-Everything in the folders videos/, reels/, posters/ and img/, and the
-personal text in films.js (name, bio, film and reel titles and descriptions,
+The films, reels, posters and photos used on eshangoyal.com (the folders
+videos/, reels/, posters/ and img/, which are not included in this
+repository), and the personal text in films.js (name, bio, film and reel titles and descriptions,
 social handles), is NOT covered by the MIT License above. You may not copy,
 reuse, redistribute, modify or use it to train AI models without written
 permission. If you use the code, replace this content with your own.
