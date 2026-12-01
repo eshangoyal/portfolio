@@ -9,6 +9,7 @@ window.SITE = {
   heroVideo: "videos/hero-ghats.mp4",
   photo: "img/me-poster.jpg",   // Wanted-poster face (cartoon avatar close-up)
   aboutPhoto: "img/me.jpg",
+  // contact email, split so spam bots scanning the page can't read it
   emailParts: ["contacteshangoyal", "gmail.com"],
   web3formsKey: "202148df-f6a0-4075-9179-2b27ef7aa7d3",   // public form key (safe to be in the page)
   about: {

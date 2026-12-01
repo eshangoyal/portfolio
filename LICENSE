@@ -1,0 +1,50 @@
+This repository contains two kinds of material under different terms.
+
+──────────────────────────────────────────────────────────────────────
+1) SOURCE CODE — MIT License
+   (index.html, style.css, main.js, films.js structure, _headers,
+    deploy.sh, favicon.svg and the ship / Jolly Roger SVG artwork in code)
+──────────────────────────────────────────────────────────────────────
+
+MIT License
+
+Copyright (c) 2026 Eshan Goyal (https://eshangoyal.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+──────────────────────────────────────────────────────────────────────
+2) CONTENT — All rights reserved
+──────────────────────────────────────────────────────────────────────
+
+Copyright (c) 2026 Eshan Goyal. All rights reserved.
+
+Everything in the folders videos/, reels/, posters/ and img/, and the
+personal text in films.js (name, bio, film and reel titles and descriptions,
+social handles), is NOT covered by the MIT License above. You may not copy,
+reuse, redistribute, modify or use it to train AI models without written
+permission. If you use the code, replace this content with your own.
+
+──────────────────────────────────────────────────────────────────────
+3) THIRD-PARTY
+──────────────────────────────────────────────────────────────────────
+
+- vendor/gsap.min.js, vendor/ScrollTrigger.min.js: GSAP 3.12.5,
+  © GreenSock, used under the GSAP Standard License (https://gsap.com/standard-license)
+- vendor/lenis.min.js: Lenis 1.1.13, © darkroom.engineering, MIT License
+- fonts/: Anton, Inter and Rye, SIL Open Font License 1.1

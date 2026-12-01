@@ -137,14 +137,22 @@
       onUpdate: s => { const n = Math.round(s.progress * words.length * 1.15); words.forEach((w, k) => w.classList.toggle("on", k < n)); } });
   });
 
-  /* ── side progress (ship) ── */
-  const route = $("#route"), ship = $("#ship");
+  /* ── side progress (ship) — same as the live site, films only ── */
+  const route = $("#route"), ship = $("#routeShip");
   $("#isles").innerHTML = F.map((f, i) => `<button class="isle" style="top:${F.length > 1 ? (i / (F.length - 1)) * 100 : 50}%" data-t="#film-${f.id}"><span>${f.title}</span></button>`).join("");
   const isles = $$(".isle");
   isles.forEach(b => b.addEventListener("click", () => lenis.scrollTo(b.dataset.t, { duration: 1.5 })));
   ScrollTrigger.create({ trigger: "#filmList", start: "top center", end: "bottom center",
     onToggle: s => route.classList.toggle("on", s.isActive),
     onUpdate: s => { ship.style.top = s.progress * 100 + "%"; const c = Math.min(F.length - 1, Math.floor(s.progress * F.length)); isles.forEach((el, k) => el.classList.toggle("on", k === c)); } });
+
+  // sections used by the Sea Chart map
+  const stops = [
+    { name: "About me", sub: "Who I am", t: "#about" },
+    ...F.map(f => ({ name: f.title, sub: "AI film", t: `#film-${f.id}` })),
+    { name: "Life on camera", sub: "Reels", t: "#travel" },
+    { name: "Contact", sub: "Say hello", t: "#contact" },
+  ];
 
   /* ── travel reels ── */
   const reels = $$(".reel");
@@ -153,6 +161,55 @@
     if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }), { threshold: .35 });
   reels.forEach(r => io.observe(r));
   gsap.from(reels, { y: 120, rotation: (i) => (i % 2 ? 6 : -6), opacity: 0, stagger: .08, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: "#reels", start: "top 85%" } });
+
+  /* ── ship button → sea chart (site map) ── */
+  const chart = $("#chart"), sea = $("#chartSea"), cship = $("#chartShip");
+  $("#chartIsles").innerHTML = stops.map((s, i) => `
+    <button class="cisle" data-i="${i}"><span class="cisle__shape"></span>
+      <span class="cisle__name">${s.name}</span><span class="cisle__sub">${s.sub}</span></button>`).join("");
+  const isleEls = $$(".cisle");
+  const wideSpots = [[10, 30], [27, 72], [44, 28], [60, 70], [76, 30], [90, 74], [50, 50]];
+  const tallSpots = [[28, 8], [72, 22], [28, 37], [72, 52], [28, 67], [72, 84], [50, 50]];
+  let pts = [];
+  function layoutChart() {
+    const W = sea.clientWidth, H = sea.clientHeight, spots = W / H > 1 ? wideSpots : tallSpots;
+    pts = stops.map((_, i) => { const [x, y] = spots[i % spots.length]; return [x / 100 * W, y / 100 * H]; });
+    isleEls.forEach((el, i) => { el.style.left = pts[i][0] + "px"; el.style.top = pts[i][1] + "px"; });
+    $(".chart__route").setAttribute("viewBox", `0 0 ${W} ${H}`);
+    $("#chartPath").setAttribute("d", pts.map((p, i) => i
+      ? `Q ${(pts[i - 1][0] + p[0]) / 2 + (i % 2 ? -1 : 1) * W * .06} ${(pts[i - 1][1] + p[1]) / 2 + (i % 2 ? 1 : -1) * H * .08} ${p[0]} ${p[1]}`
+      : `M ${p[0]} ${p[1]}`).join(" "));
+  }
+  const currentStop = () => { let c = 0; stops.forEach((s, i) => { const el = $(s.t); if (el && el.getBoundingClientRect().top < innerHeight * .5) c = i; }); return c; };
+  let chartOpen = false, sailing = false;
+  function openChart() {
+    chartOpen = true; chart.style.visibility = "visible"; chart.setAttribute("aria-hidden", "false"); lenis.stop();
+    layoutChart();
+    const c = currentStop(); isleEls.forEach((el, i) => el.classList.toggle("is-here", i === c));
+    gsap.set(cship, { x: pts[c][0], y: pts[c][1] });
+    const path = $("#chartPath"), len = path.getTotalLength();
+    gsap.timeline()
+      .to(chart, { opacity: 1, duration: .3 })
+      .fromTo(".chart__paper", { scaleY: .05, rotationX: 70 }, { scaleY: 1, rotationX: 0, duration: .8, ease: "power3.out" }, 0)
+      .fromTo(path, { strokeDasharray: `${len} ${len}`, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.2, ease: "power2.out", onComplete: () => { path.style.strokeDasharray = "6 8"; } }, .35)
+      .fromTo(isleEls, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, stagger: .07, duration: .5, ease: "back.out(2)" }, .45)
+      .fromTo(cship, { opacity: 0 }, { opacity: 1, duration: .4 }, .9);
+  }
+  function closeChart(target) {
+    chartOpen = false; chart.setAttribute("aria-hidden", "true");
+    gsap.to(chart, { opacity: 0, duration: .35, onComplete: () => { chart.style.visibility = "hidden"; lenis.start(); if (target) lenis.scrollTo(target, { duration: 1.6, offset: -10 }); } });
+  }
+  isleEls.forEach((el, i) => el.addEventListener("click", () => {
+    if (sailing) return; sailing = true;
+    isleEls.forEach(x => x.classList.toggle("is-here", x === el));
+    gsap.to(cship, { x: pts[i][0], y: pts[i][1], duration: 1, ease: "power2.inOut",
+      onComplete: () => { sailing = false; closeChart(stops[i].t); } });
+  }));
+  $("#openChart").addEventListener("click", openChart);
+  $("#closeChart").addEventListener("click", () => closeChart());
+  chart.addEventListener("click", e => { if (e.target === chart) closeChart(); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && chartOpen) closeChart(); });
+  addEventListener("resize", () => { if (chartOpen) layoutChart(); });
 
   /* ── lightbox (films + reels) ── */
   const lb = $("#lightbox"), lbv = $("#lbVideo");
@@ -173,7 +230,7 @@
       b.addEventListener("mouseenter", () => cur.classList.add("is-play"));
       b.addEventListener("mouseleave", () => cur.classList.remove("is-play"));
     });
-    $$(".btn,.menu a").forEach(b => {
+    $$(".btn,.bar__map").forEach(b => {
       b.addEventListener("mousemove", e => { const r = b.getBoundingClientRect(); gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * .25, y: (e.clientY - r.top - r.height / 2) * .35, duration: .4 }); });
       b.addEventListener("mouseleave", () => gsap.to(b, { x: 0, y: 0, duration: .6, ease: "elastic.out(1,.4)" }));
     });
